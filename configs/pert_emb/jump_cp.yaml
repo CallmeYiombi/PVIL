@@ -1,0 +1,12 @@
+# ECFP4 embeddings of the JUMP-CP compounds. Run: python scripts/make_ecfp4.py configs/pert_emb/jump_cp.yaml
+# Morgan radius 2, 2048 bits, chirality-aware, log(1+count), precomputed per InChIKey
+name: jump_cp_ecfp4
+crops_dataset: jump_cp
+radius: 2
+n_bits: 2048
+chirality: true
+transform: log1p_count
+smiles_fixes:
+  "[PH](=O)(=O)O": "P(=O)(O)O"
+sources:
+  compound_csv: data/jump/jump_datasets/metadata/compound.csv.gz

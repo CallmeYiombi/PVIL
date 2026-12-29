@@ -1,0 +1,50 @@
+base: configs/base_cpbg.yaml
+experiment: HP3
+method: pvil11_t2
+dataset: jump_cp
+view: C
+preprocess_config: configs/preprocess/jump_cp.yaml
+protocol: P-strict
+seed: 0
+pert_embedding: jump_cp_ecfp4
+learned_pert_dim: 128
+log_every: 50
+gpu_log_interval_sec: 300
+pvil:
+  variant: v4
+  dim_c: 80
+  dim_n: 48
+  dim_b: 16
+  beta: 0.0
+  task_c_weight: 0.0
+  lambda_mix: 1.0
+  mix_views:
+  - C
+  - S
+  - CD
+  - SD
+  lambda_view: 0.1
+  view_mode: ccie
+  tau_view: 0.1
+  grad_diag_every: 1000
+  lambda_null: 0.0
+  null_mode: share
+  lambda_b: 0.0
+  lambda_c: 0.0
+  lambda_n: 0.0
+  lambda_cat: 0.0
+  cat_conditional: false
+  grl_target: 1.0
+  grl_warmup_frac: 0.1
+  disc_hidden: 256
+  lambda_align: 100000.0
+  align_view: C
+  align_comps:
+  - c
+  - 'n'
+hp:
+  space: configs/HP/jump_cp_space_pvil11.yaml
+  method: pvil11
+  trial: 2
+  overrides:
+    pvil.lambda_align: 100000.0

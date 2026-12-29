@@ -1,0 +1,15 @@
+dataset: rxrx3_core
+val_batch: '7'
+heldout_batch:
+- '4'
+rule: the training batch with the median number of wells; the smaller of the two middle batches when
+  the count is even, and the first by name on a tie
+train_batch_wells:
+  '2': 8876
+  '9': 8880
+  '6': 8943
+  '7': 8976
+  '3': 8997
+  '5': 9034
+  '1': 9057
+  '8': 9113

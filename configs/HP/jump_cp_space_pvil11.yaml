@@ -1,0 +1,10 @@
+experiment: HP3
+file_suffix: _jump_cp
+selection:
+  metric: target2.R@10
+  constraint: post_harmony.replicate_map.mAP >= 0.1184
+  tie: 0.002
+methods:
+  pvil11:
+    trials: [{pvil.lambda_align: 1.0e4}, {pvil.lambda_align: 3.0e4}, {pvil.lambda_align: 1.0e5},
+             {pvil.lambda_align: 3.0e5}, {pvil.lambda_align: 1.0e6}, {pvil.lambda_align: 3.0e6}]

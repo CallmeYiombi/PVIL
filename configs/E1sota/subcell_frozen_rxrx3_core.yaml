@@ -1,0 +1,21 @@
+experiment: E1sota
+method: subcell_frozen
+seed: 0
+base: configs/base_cpbg.yaml
+dataset: rxrx3_core
+view: C
+preprocess_config: configs/preprocess/rxrx3_core.yaml
+protocol: P-strict
+pert_embedding: rxrx3_core_esm2
+learned_pert_dim: 128
+log_every: 50
+gpu_log_interval_sec: 300
+model:
+  frozen: true
+  family: subcell
+  backbone: "subcell_all_channels_MAE-CellS-ProtS-Pool"
+  lora:
+    target_modules: 'encoder\.layers\.\d+\.(attention\.(q_proj|k_proj|v_proj|o_proj)|mlp\.(fc1|fc2))'
+  subcell_slots: {dna: ch1, er: ch2}
+data:
+  input_size: 224

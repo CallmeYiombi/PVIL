@@ -1,0 +1,15 @@
+base: configs/base_cpbg.yaml
+experiment: E0
+method: dino_sd
+dataset: jump_cp
+view: SD
+preprocess_config: configs/preprocess/jump_cp.yaml
+protocol: P-orig
+seed: 0
+pert_embedding: jump_cp_ecfp4
+learned_pert_dim: 128
+log_every: 50
+gpu_log_interval_sec: 300
+postprocess:
+  steps: [l2, well_mean, zca_cor_on_controls, pca, harmony]
+  pca_dim: 50

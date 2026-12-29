@@ -1,0 +1,16 @@
+experiment: HP2
+file_suffix: _jump_cp
+selection:
+  metric: target2.R@10
+  constraint: post_harmony.replicate_map.mAP >= 0.1184
+  tie: 0.002
+methods:
+  b4:
+    trials: [{baseline.lambda: 0.03}, {baseline.lambda: 0.1}, {baseline.lambda: 0.3},
+             {baseline.lambda: 1.0}, {baseline.lambda: 3.0}, {baseline.lambda: 10.0}]
+  c1:
+    trials: [{baseline.lambda: 0.03}, {baseline.lambda: 0.1}, {baseline.lambda: 0.3},
+             {baseline.lambda: 1.0}, {baseline.lambda: 3.0}, {baseline.lambda: 10.0}]
+  c2:
+    trials: [{baseline.lambda: 1.0e4}, {baseline.lambda: 3.0e4}, {baseline.lambda: 1.0e5},
+             {baseline.lambda: 3.0e5}, {baseline.lambda: 1.0e6}, {baseline.lambda: 3.0e6}]

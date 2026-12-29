@@ -1,0 +1,69 @@
+# Final judging configuration over three seeds and the three datasets, registered before the
+# results were read.
+# configs/judge/E1_3seed.yaml with RxRx3-core added; the rules, the margins and the bootstrap are
+# unchanged.
+# The rxrx1 and jump_cp entries have to match E1_3seed.yaml, which tests/test_judge_e1.py checks.
+# Run: python scripts/judge_e1.py --config configs/judge/E1_3seed_3ds.yaml --split heldout --out results/E1judge/heldout_3ds (val: --split val --out results/E1judge/val_3ds)
+datasets: [rxrx1, jump_cp, rxrx3_core]
+seeds: [0, 1, 2]
+pvil: pvil11
+control: A1-C
+strongest_pool: [B2, B4, C1, C2]
+sota_pool: [A1-C, OpenPhenom-C, SubCell-C]
+holm_family: [A1-C, B2, B4, C1, C2, OpenPhenom-C, SubCell-C]
+second_claim:
+  superiority: [rxrx1, rxrx3_core]
+  noninferiority: [jump_cp]
+jump_val_metric: target2
+bootstrap:
+  n_boot: 1000
+  rng_seed: 0
+  ci: 0.95
+  one_sided: 0.95
+delta:
+  r10: 0.016
+  map: 0.010
+  cp_r: 0.014
+  scib_bio: 0.010
+cp_r_judged:
+  rxrx1: false
+  jump_cp: true
+  rxrx3_core: true
+runs:
+  rxrx1:
+    pvil11: [HP3/pvil11_t3/rxrx1/seed0, E1v11/pvil11/rxrx1/seed1, E1v11/pvil11/rxrx1/seed2]
+    A1-C: [E1/a1_c/rxrx1/seed0, E1/a1_c/rxrx1/seed1, E1/a1_c/rxrx1/seed2]
+    B2: [E1/b2/rxrx1/seed0, E1/b2/rxrx1/seed1, E1/b2/rxrx1/seed2]
+    B4: [HP2/b4_t3/rxrx1/seed0, E1/b4/rxrx1/seed1, E1/b4/rxrx1/seed2]
+    C1: [HP2/c1_t4/rxrx1/seed0, E1/c1/rxrx1/seed1, E1/c1/rxrx1/seed2]
+    C2: [HP2/c2_t5/rxrx1/seed0, E1/c2/rxrx1/seed1, E1/c2/rxrx1/seed2]
+    OpenPhenom-C: [E1sota/openphenom/rxrx1/seed0, E1sota/openphenom/rxrx1/seed1, E1sota/openphenom/rxrx1/seed2]
+    SubCell-C: [E1sota/subcell/rxrx1/seed0, E1sota/subcell/rxrx1/seed1, E1sota/subcell/rxrx1/seed2]
+  jump_cp:
+    pvil11: [HP3/pvil11_t2/jump_cp/seed0, E1v11/pvil11/jump_cp/seed1, E1v11/pvil11/jump_cp/seed2]
+    A1-C: [E1/a1_c/jump_cp/seed0, E1/a1_c/jump_cp/seed1, E1/a1_c/jump_cp/seed2]
+    B2: [E1/b2/jump_cp/seed0, E1/b2/jump_cp/seed1, E1/b2/jump_cp/seed2]
+    B4: [HP2/b4_t4/jump_cp/seed0, E1/b4/jump_cp/seed1, E1/b4/jump_cp/seed2]
+    C1: [HP2/c1_t4/jump_cp/seed0, E1/c1/jump_cp/seed1, E1/c1/jump_cp/seed2]
+    C2: [HP2/c2_t5/jump_cp/seed0, E1/c2/jump_cp/seed1, E1/c2/jump_cp/seed2]
+    OpenPhenom-C: [E1sota/openphenom/jump_cp/seed0, E1sota/openphenom/jump_cp/seed1, E1sota/openphenom/jump_cp/seed2]
+    SubCell-C: [E1sota/subcell/jump_cp/seed0, E1sota/subcell/jump_cp/seed1, E1sota/subcell/jump_cp/seed2]
+  rxrx3_core:
+    pvil11: [HP3/pvil11_t0/rxrx3_core/seed0, E1v11/pvil11/rxrx3_core/seed1, E1v11/pvil11/rxrx3_core/seed2]
+    A1-C: [E1/a1_c/rxrx3_core/seed0, E1/a1_c/rxrx3_core/seed1, E1/a1_c/rxrx3_core/seed2]
+    B2: [E1/b2/rxrx3_core/seed0, E1/b2/rxrx3_core/seed1, E1/b2/rxrx3_core/seed2]
+    B4: [E1/b4/rxrx3_core/seed0, E1/b4/rxrx3_core/seed1, E1/b4/rxrx3_core/seed2]
+    C1: [E1/c1/rxrx3_core/seed0, E1/c1/rxrx3_core/seed1, E1/c1/rxrx3_core/seed2]
+    C2: [E1/c2/rxrx3_core/seed0, E1/c2/rxrx3_core/seed1, E1/c2/rxrx3_core/seed2]
+    OpenPhenom-C: [E1sota/openphenom/rxrx3_core/seed0, E1sota/openphenom/rxrx3_core/seed1, E1sota/openphenom/rxrx3_core/seed2]
+    SubCell-C: [E1sota/subcell/rxrx3_core/seed0, E1sota/subcell/rxrx3_core/seed1, E1sota/subcell/rxrx3_core/seed2]
+reference:
+  rxrx1:
+    OpenPhenom-frozen: E1sota/openphenom_frozen/rxrx1/seed0
+    SubCell-frozen: E1sota/subcell_frozen/rxrx1/seed0
+  jump_cp:
+    OpenPhenom-frozen: E1sota/openphenom_frozen/jump_cp/seed0
+    SubCell-frozen: E1sota/subcell_frozen/jump_cp/seed0
+  rxrx3_core:
+    OpenPhenom-frozen: E1sota/openphenom_frozen/rxrx3_core/seed0
+    SubCell-frozen: E1sota/subcell_frozen/rxrx3_core/seed0

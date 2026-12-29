@@ -1,0 +1,22 @@
+base: configs/base_cpbg.yaml
+experiment: E1
+method: b4
+dataset: rxrx3_core
+view: C
+preprocess_config: configs/preprocess/rxrx3_core.yaml
+protocol: P-strict
+seed: 1
+pert_embedding: rxrx3_core_esm2
+learned_pert_dim: 128
+log_every: 50
+gpu_log_interval_sec: 300
+baseline:
+  type: b4
+  lambda: 0.3
+  grl_target: 1.0
+  grl_warmup_frac: 0.1
+  disc_hidden: 256
+train:
+  adv_stab:
+    disc_input_norm: true
+    disc_grad_clip: 5.0

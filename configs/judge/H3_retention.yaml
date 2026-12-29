@@ -1,0 +1,30 @@
+# Judging and reporting configuration for the retention ratios, registered before the S and N input
+# results were read.
+# Run: python scripts/report_retention.py --config configs/judge/H3_retention.yaml --split {val,heldout} --out results/E1retention/{val_3ds,heldout_3ds}
+# These values were registered before the results were read.
+judge_config: configs/judge/E1_3seed_3ds.yaml
+judged_view: S
+report_views: [S, N]
+control: A1-C
+criterion1:
+  source: "published cross-batch R@10, post-Harmony (docs/benchmark_reference_values.md); P-orig, one run per configuration"
+  r10:
+    rxrx1:
+      SubCell: {S: 0.409, C: 0.676}
+      DINO: {S: 0.322, C: 0.742}
+      OpenPhenom: {S: 0.258, C: 0.568}
+    jump_cp:
+      SubCell: {S: 0.140, C: 0.170}
+      DINO: {S: 0.108, C: 0.156}
+      OpenPhenom: {S: 0.050, C: 0.094}
+    rxrx3_core:
+      SubCell: {S: 0.100, C: 0.313}
+      DINO: {S: 0.123, C: 0.296}
+      OpenPhenom: {S: 0.035, C: 0.121}
+rule:
+  datasets: all
+metric_id:
+  rho_a_S: 20
+  rho_w_S: 21
+  rho_a_N: 22
+  rho_w_N: 23

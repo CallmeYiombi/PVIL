@@ -1,0 +1,16 @@
+dataset: jump_cp
+val_batch: source_8
+heldout_batch:
+- source_4
+rule: the training batch with the median number of wells; the smaller of the two middle batches when
+  the count is even, and the first by name on a tie
+train_batch_wells:
+  source_11: 1692
+  source_5: 2446
+  source_10: 2517
+  source_9: 2553
+  source_8: 3194
+  source_6: 3197
+  source_2: 3553
+  source_7: 3562
+  source_3: 3731

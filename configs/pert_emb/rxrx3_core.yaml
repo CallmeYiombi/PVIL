@@ -1,0 +1,11 @@
+# ESM2 embeddings of the RxRx3-core genes. Run: python scripts/make_pert_embeddings.py configs/pert_emb/rxrx3_core.yaml
+# reviewed canonical sequences; a sequence over 1,022 aa is the weighted mean of overlapping windows
+name: rxrx3_core_esm2
+preprocess_config: configs/preprocess/rxrx3_core.yaml
+model: facebook/esm2_t33_650M_UR50D
+window: 1022
+stride: 511
+sources:
+  uniprot_fasta: data/uniprot/UP000005640.fasta
+  uniprot_geneid_tsv: data/uniprot/UP000005640_geneid.tsv
+  ncbi_gene_info: data/context/ncbi/Homo_sapiens.gene_info.gz

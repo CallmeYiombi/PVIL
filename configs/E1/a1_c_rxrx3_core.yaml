@@ -1,0 +1,12 @@
+base: configs/base_cpbg.yaml
+experiment: E1
+method: a1_c
+dataset: rxrx3_core
+view: C
+preprocess_config: configs/preprocess/rxrx3_core.yaml
+protocol: P-strict
+seed: 0
+pert_embedding: rxrx3_core_esm2
+learned_pert_dim: 128
+log_every: 50
+gpu_log_interval_sec: 300

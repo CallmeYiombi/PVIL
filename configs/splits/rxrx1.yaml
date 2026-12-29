@@ -1,0 +1,17 @@
+dataset: rxrx1
+val_batch: HEPG2-01
+heldout_batch:
+- HEPG2-07
+rule: the training batch with the median number of wells; the smaller of the two middle batches when
+  the count is even, and the first by name on a tie
+train_batch_wells:
+  HEPG2-08: 1109
+  HEPG2-05: 1110
+  HEPG2-11: 1110
+  HEPG2-09: 1111
+  HEPG2-01: 1112
+  HEPG2-02: 1112
+  HEPG2-03: 1112
+  HEPG2-04: 1112
+  HEPG2-06: 1112
+  HEPG2-10: 1112

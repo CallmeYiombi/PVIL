@@ -1,0 +1,13 @@
+{
+  "title": "PVIL: paired-view interventional learning for cross-batch retrieval in Cell Painting",
+  "description": "Code for the paper \"Not all context is a shortcut: paired-view interventional learning for cross-batch retrieval in Cell Painting\": model, paired-view generation, losses, data pipeline, evaluation, the pre-registered judging scripts, and the scripts that write the manuscript tables and figures. No image and no per-run output is included.",
+  "upload_type": "software",
+  "license": "MIT",
+  "access_right": "open",
+  "creators": [
+    {"name": "Yang, Hyun Woo", "orcid": "0009-0004-6206-535X", "affiliation": "Department of Artificial Intelligence, Sungkyunkwan University, Suwon, Republic of Korea"},
+    {"name": "Mir, Bilal Ahmad", "orcid": "0009-0003-6967-1398", "affiliation": "Department of Precision Medicine, Sungkyunkwan University School of Medicine, Suwon, Republic of Korea"},
+    {"name": "Lee, Seung Won", "orcid": "0000-0001-5632-5208", "affiliation": "Department of Precision Medicine, Sungkyunkwan University School of Medicine, Suwon, Republic of Korea"}
+  ],
+  "keywords": ["Cell Painting", "image-based profiling", "batch effects", "representation learning", "cross-batch retrieval"]
+}

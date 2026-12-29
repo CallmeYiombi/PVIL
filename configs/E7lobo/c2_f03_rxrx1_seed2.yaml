@@ -1,0 +1,26 @@
+base: configs/base_cpbg.yaml
+experiment: E7lobo
+method: c2_f03
+dataset: rxrx1
+view: C
+preprocess_config: configs/preprocess/rxrx1.yaml
+protocol: P-strict
+seed: 2
+pert_embedding: rxrx1_esm2
+learned_pert_dim: 128
+log_every: 50
+gpu_log_interval_sec: 300
+baseline:
+  type: c2
+  lambda: 3000000.0
+hp:
+  space: configs/HP/rxrx1_space_bl.yaml
+  method: c2
+  trial: 5
+  overrides:
+    baseline.lambda: 3000000.0
+
+split_override:
+  val_batch: HEPG2-01
+  heldout_batch: HEPG2-03
+  exclude_sources: [HEPG2-07]

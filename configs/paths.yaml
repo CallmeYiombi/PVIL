@@ -1,0 +1,14 @@
+# scripts/env.sh sets these variables; without it the defaults apply.
+data_root: ${oc.env:PVIL_DATA,data}
+raw_dir: ${data_root}/raw
+seg_dir: ${data_root}/seg
+crops_dir: ${data_root}/crops
+ckpt_dir: ${data_root}/ckpt
+embeddings_dir: ${data_root}/embeddings
+cache_dir: ${oc.env:PVIL_CACHE,data/cache}
+raw_overlay_dir: ${oc.env:PVIL_RAW_OVERLAY,/tmp/pvil_raw}
+results_dir: results
+crop_cache_dir: ${oc.env:PVIL_CROP_CACHE,/tmp/pvil_cache}
+pert_emb_dir: ${data_root}/pert_emb
+cp_features_dir: ${data_root}/cp_features
+models_dir: ${data_root}/models

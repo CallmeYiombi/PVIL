@@ -1,0 +1,28 @@
+base: configs/base_cpbg.yaml
+experiment: HP2
+method: c1_t4
+dataset: rxrx1
+view: C
+preprocess_config: configs/preprocess/rxrx1.yaml
+protocol: P-strict
+seed: 0
+pert_embedding: rxrx1_esm2
+learned_pert_dim: 128
+log_every: 50
+gpu_log_interval_sec: 300
+baseline:
+  type: c1
+  lambda: 3.0
+  grl_target: 1.0
+  grl_warmup_frac: 0.1
+  disc_hidden: 256
+train:
+  adv_stab:
+    disc_input_norm: true
+    disc_grad_clip: 5.0
+hp:
+  space: configs/HP/rxrx1_space_bl.yaml
+  method: c1
+  trial: 4
+  overrides:
+    baseline.lambda: 3.0

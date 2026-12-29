@@ -1,0 +1,16 @@
+# RxRx1 siRNA to target gene to ESM2 embeddings. Run: python scripts/make_pert_embeddings.py configs/pert_emb/rxrx1.yaml
+# per the benchmark recipe, RxRx1 also uses ESM2 per gene symbol; the mapping is the 1,042 entries of
+# rxrx1_df.csv from IMPA, Zenodo 8307629 (CC BY 4.0)
+# plus 64 siRNAs looked up at ThermoFisher. An siRNA with no gene symbol or no protein takes the
+# mean of the embeddings that succeeded
+name: rxrx1_esm2
+preprocess_config: configs/preprocess/rxrx1.yaml
+label_to_gene: configs/pert_emb/rxrx1_sirna_gene.csv
+unresolved: mean
+model: facebook/esm2_t33_650M_UR50D
+window: 1022
+stride: 511
+sources:
+  uniprot_fasta: data/uniprot/UP000005640.fasta
+  uniprot_geneid_tsv: data/uniprot/UP000005640_geneid.tsv
+  ncbi_gene_info: data/context/ncbi/Homo_sapiens.gene_info.gz

@@ -1,0 +1,15 @@
+base: configs/base_cpbg.yaml
+experiment: E1
+method: b2
+dataset: rxrx1
+view: C
+preprocess_config: configs/preprocess/rxrx1.yaml
+protocol: P-strict
+seed: 0
+pert_embedding: rxrx1_esm2
+learned_pert_dim: 128
+log_every: 50
+gpu_log_interval_sec: 300
+baseline:
+  type: b2
+  views: [C, S, CD, SD]

@@ -1,0 +1,15 @@
+# Download settings for the RxRx3-core source images. Run: python scripts/download_hf.py configs/data/rxrx3_core.yaml
+# Licence: the Recursion Commercial End User License Agreement, not a Creative Commons licence.
+# Neither the source images nor anything derived from them is redistributed.
+repo_id: recursionpharma/rxrx3-core
+repo_type: dataset
+revision: 89aedc798bf33e6f51cc8c6363009d9ffed69e31
+out_dir: ${oc.env:PVIL_DATA}/raw/rxrx3_core
+include:
+  - metadata_rxrx3_core.csv
+  - README.md
+  - LICENSE
+  - data/train-*.parquet
+segments_per_file: 32
+parallel: 8
+concurrent_files: 6

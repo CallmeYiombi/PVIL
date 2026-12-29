@@ -1,0 +1,12 @@
+base: configs/base_cpbg.yaml
+experiment: E1
+method: a1_c
+dataset: jump_cp
+view: C
+preprocess_config: configs/preprocess/jump_cp.yaml
+protocol: P-strict
+seed: 1
+pert_embedding: jump_cp_ecfp4
+learned_pert_dim: 128
+log_every: 50
+gpu_log_interval_sec: 300

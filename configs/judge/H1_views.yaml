@@ -1,0 +1,22 @@
+# Judging and reporting configuration for the decomposition of the context component.
+# The bootstrap unit, the confidence interval and the wording of the verdict were registered before
+# the results were read.
+# Run: python scripts/judge_h1.py --config configs/judge/H1_views.yaml --split val --out results/E1views/val_3ds
+# For the validation batch only: this experiment does not read the test batch.
+judge_config: configs/judge/E1_3seed_3ds.yaml
+train_view: N
+judged:
+  metric: r10
+  high: N
+  low: S
+report_views: [C, N, S, CD, SD]
+rule:
+  datasets_required: 2
+  support: "a dataset meets the criterion when the lower bound of the 95% interval of g_a = R@10(N) - R@10(S) exceeds 0"
+metric_id:
+  g_r10: 30
+  g_map: 31
+runs:
+  rxrx1: [E2/a1_n/rxrx1/seed0, E2/a1_n/rxrx1/seed1, E2/a1_n/rxrx1/seed2]
+  jump_cp: [E2/a1_n/jump_cp/seed0, E2/a1_n/jump_cp/seed1, E2/a1_n/jump_cp/seed2]
+  rxrx3_core: [E2/a1_n/rxrx3_core/seed0, E2/a1_n/rxrx3_core/seed1, E2/a1_n/rxrx3_core/seed2]

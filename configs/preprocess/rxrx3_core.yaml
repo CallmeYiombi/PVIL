@@ -1,0 +1,22 @@
+# Segmentation and crop settings for RxRx3-core. Run: python scripts/segment.py configs/preprocess/rxrx3_core.yaml --shard 0/8
+dataset: rxrx3_core
+base: configs/base_cpbg.yaml
+raw_root: ${oc.env:PVIL_DATA}/raw/rxrx3_core
+
+wells:
+  filter: {perturbation_type: [CRISPR]}
+  source_col: plate
+  heldout_source: "4"
+  label_col: gene
+  roles:
+    perturbation: {well_type_label: [Query guides]}
+    control: {well_type_label: [Intron controls]}
+
+channels:
+  names: [ch1, ch2, ch3, ch4, ch5, ch6]
+  nucleus: ch1
+  cell: ch3
+
+sampling:
+  n_per_pert_source: 200
+  seed: 0

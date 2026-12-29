@@ -1,0 +1,22 @@
+# Segmentation and crop settings for RxRx1 HepG2. Run: python scripts/segment.py configs/preprocess/rxrx1.yaml --shard 0/8
+dataset: rxrx1
+base: configs/base_cpbg.yaml
+raw_root: ${oc.env:PVIL_DATA}/raw/rxrx1
+
+wells:
+  filter: {cell_type: [HEPG2]}
+  source_col: experiment
+  heldout_source: HEPG2-07
+  label_col: sirna
+  roles:
+    perturbation: {well_type: [treatment]}
+    control: {well_type: [negative_control]}
+
+channels:
+  names: [w1, w2, w3, w4, w5, w6]
+  nucleus: w1
+  cell: w3
+
+sampling:
+  n_per_pert_source: 100
+  seed: 0
