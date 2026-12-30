@@ -53,7 +53,7 @@ def despine(ax, keep=("left", "bottom")) -> None:
 
 def fig_views(fd: Path, out: Path) -> None:
     data = jload(fd / "e2_views.json")
-    fig, axes = plt.subplots(1, 3, figsize=(5.4, 1.95))
+    fig, axes = plt.subplots(1, 3, figsize=(3.35, 1.65))   # one column (86 mm)
     for ax, ds in zip(axes, DS_ORDER):
         vals = {r["input_view"]: r for r in data["rows"] if r["dataset"] == ds}
         xs = range(len(VIEWS))
@@ -66,7 +66,7 @@ def fig_views(fd: Path, out: Path) -> None:
         for v, x, h, e in zip(VIEWS, xs, hs, es):
             if v in ("N", "S"):
                 ax.text(x, h + e + top * 0.04, f"{h:.3f}", ha="center", va="bottom",
-                        fontsize=6.8, color=INK)
+                        fontsize=5.6, color=INK)
         ax.set_xticks(list(xs), VIEWS)
         ax.set_ylim(0, top * 1.28)
         ax.set_title(ds, pad=4)
@@ -74,8 +74,11 @@ def fig_views(fd: Path, out: Path) -> None:
         ax.set_axisbelow(True)
         despine(ax, keep=("left",))
         ax.tick_params(axis="x", length=0)
-    axes[0].set_ylabel("R@10 (validation)")
-    fig.subplots_adjust(wspace=0.32)
+    axes[0].set_ylabel("R@10 (validation)", fontsize=6.5)
+    for ax in axes:
+        ax.tick_params(labelsize=6)
+        ax.set_title(ax.get_title(), fontsize=7)
+    fig.subplots_adjust(wspace=0.42)
     save(fig, out, "fig_views", [str(fd / "e2_views.json")])
 
 

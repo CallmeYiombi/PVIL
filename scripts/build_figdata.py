@@ -369,13 +369,18 @@ def build(repo: Path, heldout: Path, ablation: Path, out: Path, batchkey: Path |
                  "r10_standard": None, "r10_no_same_exp": num(dg["nulls"]["twin_id_R@10_no_same_exp"][0])})
     rows.append({"key": "random", "kind": "random", "label": "random", "r10_standard": num(dg["nulls"]["random_R@10"]),
                  "r10_no_same_exp": None})
+    pm = (bk or {}).get("pvil_minus") or {}   # PVIL minus the method, same-experiment-excluded R@10
     for m, t in ((bk or {}).get("table") or {}).items():
+        d_ = pm.get(m)
         rows.append({"key": f"mean|{m}", "kind": "trained model (three-seed mean)", "label": METHOD_INFO[m][0],
                      "r10_standard": num(t["post_R@10_std"]["mean"]), "r10_standard_sd": num(t["post_R@10_std"]["sd"]),
                      "r10_no_same_exp": num(t["post_R@10_no_same_exp"]["mean"]),
                      "r10_no_same_exp_sd": num(t["post_R@10_no_same_exp"]["sd"]),
                      "first_hit_same_exp": num(t["post_first_hit_same_exp"]["mean"]),
-                     "first_hit_same_exp_sd": num(t["post_first_hit_same_exp"]["sd"])})
+                     "first_hit_same_exp_sd": num(t["post_first_hit_same_exp"]["sd"]),
+                     "noexp_pvil_minus": num(d_["diff"]) if d_ else None,
+                     "noexp_pvil_minus_lo": num(d_["ci"][0]) if d_ else None,
+                     "noexp_pvil_minus_hi": num(d_["ci"][1]) if d_ else None})
     write(out, "rxrx3_defect", rows, [str(batchkey)],
           "Post-Harmony R@10 on the standard gallery and without the wells of the same experiment.")
 

@@ -54,9 +54,16 @@ python scripts/report_lobo.py --out <out>
 
 # 4) verdicts -> figure and table data -> LaTeX tables and figures
 python scripts/build_figdata.py --repo . --heldout <out>/verdict.json ... --out <figdata>
-python scripts/render_paper_tables.py --figdata <figdata> --out <tex>
-python scripts/make_fig_overview.py --out <fig>/pvil_overview
+python scripts/render_paper_tables.py --figdata <figdata> --out <tex> --twocolumn
+python scripts/make_fig_results.py --figdata <figdata> --out <fig>          # results figure
+python scripts/make_fig_images.py --image-config <config> --out <fig>       # input views and batch shift
+python scripts/make_fig1_views.py --crop-index 600051 --out <fig>/fig1_views   # reads the crop store
+python scripts/make_fig_arch.py <svg> && python scripts/svg2pdf.py <svg> <fig>/pvil_overview.pdf
 ```
+
+The figure of the model reads the five view images and the outlines that `make_fig1_views.py` writes
+to `docs/figures/fig1_views/`, so run that script first; it is the only figure step that needs the
+data. Images are not shipped with this repository.
 
 The judging scripts read only stored per-run outputs; nothing is embedded or evaluated inside them.
 Harmony picks the GPU when there is one, and its result differs slightly between GPU and CPU.

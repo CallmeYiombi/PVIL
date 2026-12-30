@@ -43,6 +43,8 @@ def jload(p: Path) -> dict:
 def f4(x, signed: bool = False) -> str:
     if x is None:
         return "--"
+    if x == 0:
+        x = 0.0
     return f"{x:+.4f}" if signed else f"{x:.4f}"
 
 
@@ -130,7 +132,7 @@ def main_table(fd: Path, out: Path) -> None:
     L += [r"\begin{table}[t]", r"\centering", r"\small",
           r"\caption{Held-out batch results (3 seeds, mean $\pm$ SD, post-Harmony). "
           r"R@10 is the pre-registered primary metric; mAP, CP $r$ and scIB Bio are the non-inferiority metrics. "
-          r"CP $r$ is reported but not judged on RxRx1 (Sec.~\ref{sec:setup}). "
+          r"CP $r$ is reported but not judged on RxRx1 (Sec.~\ref{sec:exp}). "
           r"Bold marks the highest value in each column within a dataset.}",
           r"\label{tab:main}",
           r"\begin{tabular}{llcccc}", r"\toprule",
@@ -236,7 +238,7 @@ def percomp_table(fd: Path, out: Path) -> None:
           r"\caption{Change in held-out R@10 for each perturbation, PVIL minus the control (three-seed means, "
           r"post-Harmony). Counts are perturbations, with their share in parentheses. The mean gain and mean loss "
           r"are taken over the perturbations that moved up and down, respectively; the last column averages over "
-          r"all perturbations and equals the control row of Table~\ref{tab:recall}.}",
+          r"all perturbations and equals the judged PVIL-minus-control difference of the main text.}",
           r"\label{tab:percomp}", r"\begin{tabular}{lccccccc}", r"\toprule",
           r"Dataset & Perturbations & Higher & Unchanged & Lower & Mean gain & Mean loss & Overall mean \\", r"\midrule"]
     for ds in DS_ORDER:
@@ -261,7 +263,8 @@ def ni_table(fd: Path, out: Path) -> None:
           r"$\Delta$ = control $-$ PVIL, so a positive value means PVIL is lower; "
           r"non-inferiority requires the one-sided 95\% upper bound (Upper 95\%) to fall below the pre-registered $\delta$. "
           r"scIB Bio has one value per run, so it is compared as a seed-mean difference without a bootstrap "
-          r"bound, as pre-registered, and that cell is left empty. Every margin is met.}",
+          r"bound, as pre-registered, and that cell is left empty. On RxRx1, CP $r$ is reported but not "
+          r"judged, so no margin is shown for it. Every judged margin is met.}",
           r"\label{tab:ni}", r"\begin{tabular}{llccc}", r"\toprule",
           r"Dataset & Metric & $\Delta$ & Upper 95\% & $\delta$ \\"]
     for ds in DS_ORDER:
@@ -270,8 +273,10 @@ def ni_table(fd: Path, out: Path) -> None:
         for i, r in enumerate(rows):
             first = f"\\multirow{{{len(rows)}}}{{*}}{{{tex(ds)}}}" if i == 0 else ""
             up = "--" if r.get("upper") is None else f"${f4(r['upper'], True)}$"
-            L.append(f"{first} & {tex(r['metric'])} & ${f4(r['diff_base_minus_pvil'], True)}$ & {up} "
-                     f"& ${r['delta']}$ \\\\")
+            name = "CP $r$" if r["metric"] == "CP r" else tex(r["metric"])
+            margin = "--" if r.get("result") == "not judged" else f"${r['delta']}$"
+            L.append(f"{first} & {name} & ${f4(r['diff_base_minus_pvil'], True)}$ & {up} "
+                     f"& {margin} \\\\")
     L += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
     write(out, "table_ni", L, wide=False)
 
@@ -283,9 +288,9 @@ def retention_table(fd: Path, out: Path) -> None:
     data = jload(f)
     L = head([str(f)], data["meta"][-1]["value"] if data["meta"] else None)
     L += [r"\begin{table}[t]", r"\centering", r"\small",
-          r"\caption{H3 (context retention) on the held-out batch. "
+          r"\caption{Context retention on the held-out batch. "
           r"$\rho_a = \mathrm{R@10}(S)/\mathrm{R@10}(C)$, post-Harmony, averaged over 3 seeds. "
-          r"Criterion~1 is the largest published backbone ratio for that dataset (CP-BG-Bench, post-Harmony); "
+          r"Criterion~1 is the largest published backbone ratio for that dataset (the paired-view benchmark, post-Harmony, computed from separately trained models, so it is not the same quantity as the ratio measured here); "
           r"criterion~2 is the same-backbone control.}",
           r"\label{tab:retention}", r"\begin{tabular}{lccccc}", r"\toprule",
           r"Dataset & Criterion 1 & (backbone) & Control $\rho_a$ & PVIL $\rho_a$ [95\% CI] & PVIL $-$ control [95\% CI] \\",
@@ -408,8 +413,8 @@ def e0_table(fd: Path, out: Path) -> None:
     mets = ("R@1", "R@10", "mAP", "CP r")
     L = head([str(f)], data["meta"][-1]["value"] if data["meta"] else None)
     L += [r"\begin{table}[t]", r"\centering", r"\small",
-          r"\caption{Reproduction of the benchmark's reference configuration (E0): published value "
-          r"versus ours, for each view and metric. Protocol P-orig with PCA-50, one seed, as "
+          r"\caption{Reproduction of the benchmark's reference configuration: published value "
+          r"versus ours, for each view and metric. The benchmark's original protocol with 50 principal components, one seed, as "
           r"published. Differences are ours minus published.}",
           r"\label{tab:e0}", r"\begin{tabular}{ll" + "r@{\\,}r@{\\;}l" * len(mets) + "}", r"\toprule",
           r"& & " + " & ".join(f"\\multicolumn{{3}}{{c}}{{{m}}}" for m in mets) + r" \\",
@@ -442,8 +447,8 @@ def h1_table(fd: Path, out: Path) -> None:
     data = jload(f)
     L = head([str(f)], data["meta"][-1]["value"] if data["meta"] else None)
     L += [r"\begin{table}[t]", r"\centering", r"\small",
-          r"\caption{H1: how much of the context transfers across batches. "
-          r"The A1-N model is evaluated with its input view swapped; "
+          r"\caption{How much of the context transfers across batches. "
+          r"The encoder trained on the $N$ view is evaluated with its input view swapped; "
           r"$g_a = \mathrm{R@10}(N) - \mathrm{R@10}(S)$ isolates neighbouring cells on the cross-batch metric and "
           r"$g_w$ is the same contrast on the within-study metric (reported). "
           r"$r_{\mathrm{dens}}$ is the share of the $C\!-\!S$ gap recovered by an explicit density annotation. "
@@ -470,7 +475,7 @@ def views_table(fd: Path, out: Path) -> None:
     by = rows_by_ds(data["rows"])
     L = head([str(fd / "e2_views.json")], data["meta"][-1]["value"] if data["meta"] else None)
     L += [r"\begin{table}[t]", r"\centering", r"\small",
-          r"\caption{Input-view intervention on the A1-N model (validation batches, post-Harmony, "
+          r"\caption{Input-view intervention on the encoder trained on the $N$ view (validation batches, post-Harmony, "
           r"3 seeds, mean $\pm$ SD). $C$ keeps the full crop, $N$ removes background pixels only, "
           r"$S$ keeps the centre cell, and $CD$/$SD$ add an explicit density annotation. "
           r"Bold marks the highest value in each column within a dataset.}",
@@ -671,7 +676,7 @@ def lobo_table(res: Path, out: Path) -> None:
     folds = d["folds"]
     L = head([str(f)], "Reported only. Each fold trains on eight batches, one fewer than the judged runs.")
     L += [r"\begin{table}[t]", r"\centering", r"\small",
-          r"\caption{Leave-one-batch-out on RxRx1 (three-seed means $\pm$ SD, post-Harmony). Each fold holds out "
+          r"\caption{Additional held-out batches on RxRx1 (three-seed means $\pm$ SD, post-Harmony). Each fold holds out "
           r"one imaging batch that the judged runs trained on, keeps the same validation batch, and never touches "
           r"the sealed test batch, which is excluded from every split. Hyperparameters are those of the judged "
           r"runs; they were not re-selected per fold. Intervals are the same hierarchical bootstrap as the "
@@ -863,23 +868,48 @@ def numbers(fd: Path, out: Path) -> None:
         add("DefectStdPvil", f"${f4(pv['r10_standard'])}$")
         add("DefectNoexpPvil", f"${f4(pv['r10_no_same_exp'])}$")
         add("DefectFirstHitPvil", f"${f4(pv['first_hit_same_exp'])}$")
+    # Same-experiment-excluded values for the control and the strongest published backbone,
+    # and the bootstrap interval of PVIL minus the control on that metric (reported, not judged).
+    for key, name in (("mean|A1-C", "Ctrl"), ("mean|SubCell-C", "SubCell")):
+        r = next((x for x in df["rows"] if x["key"] == key), None)
+        if r:
+            add("DefectNoexp" + name, f"${f4(r['r10_no_same_exp'])}$")
+            if r.get("noexp_pvil_minus") is not None:
+                add("DefectNoexpDiff" + name, f"${f4(r['noexp_pvil_minus'], True)}$")
+                add("DefectNoexpCI" + name, ci(r["noexp_pvil_minus_lo"], r["noexp_pvil_minus_hi"]))
     for key, name in (("exp_onehot", "DefectExpOnehot"), ("twin_onehot", "DefectTwinOnehot"), ("random", "DefectRandom")):
         r = next((x for x in df["rows"] if x["key"] == key), None)
         if r:
             add(name, f"${f4(r['r10_standard'] if r['r10_standard'] is not None else r['r10_no_same_exp'])}$")
+    cp = jload(fd / "compute.json") if (fd / "compute.json").exists() else {"rows": []}
+    ratios = []
+    for ds in DS_ORDER:
+        get = lambda name: next((r["T_mean"] for r in cp["rows"]                      # noqa: B023
+                                 if r["dataset"] == ds and r["method"] == name), None)
+        a_, b_ = get("PVIL (ours)"), get("A1-C")
+        if a_ and b_:
+            ratios.append(a_ / b_)
+    if ratios:
+        add("ComputeRatioMin", f"${min(ratios):.0f}$")
+        add("ComputeRatioMax", f"${max(ratios):.0f}$")
+
     write(out, "numbers", L)
 
 
-SUPP_ORDER = (
+SUPP_ORDER = (   # follows the order of the main-text sections
     ("table_delta_full", "TabDeltaFull", "Superiority against every comparator"),
+    ("table_percomp", "TabPercomp", "Per-perturbation change against the control"),
     ("table_h1", "TabHone", "Which part of the context transfers"),
+    ("table_views", "TabViews", "Input-view intervention, per view"),
     ("table_retention", "TabRetention", "Context retention"),
     ("table_ablation", "TabAblation", "Ablation of the intervention-effect term"),
-    ("table_views", "TabViews", "Input-view intervention, per view"),
+    ("table_alpha", "TabAlpha", "Context weight at inference"),
+    ("table_lobo", "TabLobo", "Additional held-out batches on RxRx1"),
+    ("table_bio", "TabBio", "Biological downstream tasks"),
+    ("table_defect", "TabDefect", "RxRx3-core batch-key defect"),
     ("table_harmony", "TabHarmony", "Harmony sensitivity"),
     ("table_jump_layout", "TabJumpLayout", "JUMP-CP plate-layout stratification"),
     ("table_valtest", "TabValTest", "Validation batch versus held-out batch"),
-    ("table_lobo", "TabLobo", "Leave-one-batch-out on RxRx1"),
     ("table_compute", "TabCompute", "Compute"),
     ("table_e0", "TabEzero", "Reproduction of the benchmark"),
 )
